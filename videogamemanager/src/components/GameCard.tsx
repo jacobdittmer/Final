@@ -15,7 +15,7 @@ interface GameCardProps {
   onFavoriteToggle: (id: number, isFavorite: boolean) => void;
 }
 
-function GameCard({ game, onFavoriteToggle }: GameCardProps) {
+export default function GameCard({ game, onFavoriteToggle }: GameCardProps) {
   return (
     <Card className="h-100 shadow-sm">
       <Card.Img
@@ -44,12 +44,12 @@ function GameCard({ game, onFavoriteToggle }: GameCardProps) {
         </Button>
 
         {/* Details button */}
-        <Button as={Link} to={`/games/${game.id}`} variant="primary" size="sm">
-          Details
-        </Button>
+        <Link to={`/games/${game.id}`} style={{ textDecoration: "none" }}>
+          <Button variant="primary" size="sm">
+            Details
+          </Button>
+        </Link>
       </Card.Body>
     </Card>
   );
 }
-
-export default GameCard;

@@ -58,13 +58,17 @@ function SingleGamePage() {
 
   if (!game) {
     return (
+
       <Container className="mt-4">
         <Alert variant="warning">Game not found.</Alert>
-        <Button as={Link} to="/games" variant="secondary">
-          Back to All Games
-        </Button>
+          <Link to="/games" style={{ textDecoration: "none" }}>
+            <Button variant="secondary" className="me-2">
+                    Back to All Games
+            </Button>
+          </Link>
       </Container>
     );
+
   }
 
   return (
@@ -84,12 +88,14 @@ function SingleGamePage() {
 
           <p>
             <strong>Favorite:</strong>{" "}
-            {game.isFavorite ? "⭐ Yes" : "No"}
+            {game.isFavorite ? "★ Unfavorite" : "☆ Favorite"}
           </p>
 
-          <Button as={Link} to="/games" variant="secondary" className="me-2">
-            Back to All Games
-          </Button>
+        <Link to="/games" style={{ textDecoration: "none" }}>
+            <Button variant="secondary" className="me-2">
+              Back to All Games
+            </Button>
+        </Link>
         </Card.Body>
       </Card>
     </Container>

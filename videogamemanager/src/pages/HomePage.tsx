@@ -20,7 +20,7 @@ interface Game {
 // HomePage component - the main landing page
 function HomePage() {
   // State to store the featured recipes
-  const [featuredRecipes, setFeaturedRecipes] = useState<Game[]>([]);
+  const [featuredGames, setFeaturedGames] = useState<Game[]>([]);
 
   // State to track if we're loading the recipes
   const [isLoading, setIsLoading] = useState(true);
@@ -31,7 +31,7 @@ function HomePage() {
   // useEffect hook runs when the component mounts (first loads)
   useEffect(() => {
     // Function to fetch recipes from the API
-    const fetchFeaturedRecipes = async () => {
+    const fetchFeaturedGames = async () => {
       try {
         // Make API call to get all recipes
         const response = await fetch(
@@ -42,10 +42,10 @@ function HomePage() {
           throw new Error("Failed to fetch games");
         }
 
-        const allRecipes = await response.json();
+        const allGames = await response.json();
         // Take only the first 3 recipes to feature on the home page
-        const featured = allRecipes.slice(0, 3);
-        setFeaturedRecipes(featured);
+        const featured = allGames.slice(0, 3);
+        setFeaturedGames(featured);
       } catch (err) {
         setError("Failed to load featured games");
         console.error("Error fetching games:", err);
@@ -55,7 +55,7 @@ function HomePage() {
     };
 
     // Call the function to fetch recipes
-    fetchFeaturedRecipes();
+    fetchFeaturedGames();
   }, []); // Empty dependency array means this effect runs only once when component mounts
 
   // Function to handle favorite toggle for featured recipes
@@ -73,7 +73,7 @@ function HomePage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            ...featuredRecipes.find((r) => r.id === gameId),
+            ...featuredGames.find((r) => r.id === gameId),
             isFavorite,
           }),
         }
@@ -84,7 +84,7 @@ function HomePage() {
       }
 
       // Update the local state to reflect the change
-      setFeaturedRecipes((prev) =>
+      setFeaturedGames((prev) =>
         prev.map((game) =>
           game.id === gameId ? { ...game, isFavorite } : game
         )
@@ -107,7 +107,7 @@ function HomePage() {
                 Discover, create, and organize your favorite games in one
                 place.
               </p>
-              <Link to="/recipes" className="btn btn-light btn-lg">
+              <Link to="/games" className="btn btn-light btn-lg">
                 Explore All Games
               </Link>
             </Card.Body>
@@ -130,7 +130,7 @@ function HomePage() {
           {/* Show featured recipes if loaded successfully */}
           {!isLoading && !error && (
             <Row xs={1} md={3} className="g-4">
-              {featuredRecipes.map((game) => (
+              {featuredGames.map((game) => (
                 <Col key={game.id}>
                   <GameCard
                     game={game}
@@ -142,10 +142,10 @@ function HomePage() {
           )}
 
           {/* Show message if no recipes are available */}
-          {!isLoading && !error && featuredRecipes.length === 0 && (
+          {!isLoading && !error && featuredGames.length === 0 && (
             <div className="text-center py-5">
-              <p className="text-muted">No recipes available yet.</p>
-              <Link to="/recipes" className="btn btn-primary">
+              <p className="text-muted">No gamese available yet.</p>
+              <Link to="/games" className="btn btn-primary">
                 View All Recipes
               </Link>
             </div>
