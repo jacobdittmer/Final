@@ -4,7 +4,7 @@ A **React + TypeScript** app to browse and manage classic Nintendo 64 games.
 
 ---
 
-## ✨ Features
+## Features
 - View all games
 - Add new games
 - Favorite / unfavorite games
@@ -15,7 +15,7 @@ A **React + TypeScript** app to browse and manage classic Nintendo 64 games.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 - React + TypeScript
 - React Router
 - React Bootstrap
@@ -23,8 +23,13 @@ A **React + TypeScript** app to browse and manage classic Nintendo 64 games.
 
 ---
 
-## 🚀 Getting Started
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/yourusername/n64-game-manager.git
-   cd n64-game-manager
+## Getting Started
+Clone the repo:
+   git clone https://github.com/jacobdittmer/Video-Game-Manager.git
+   cd videogamemanager
+   npm install 
+   npm run dev
+
+
+## Screenshot of HomePage.tsx
+ ![alt text](image.png)

@@ -12,11 +12,14 @@ interface Game {
   imgUrl: string;
 }
 
+// Setting state of the games, loading, and errors
 function AllGamesPage() {
   const [games, setGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+
+// Fetching games from the API and handling errors
   useEffect(() => {
     const fetchGames = async () => {
       try {
@@ -40,7 +43,7 @@ function AllGamesPage() {
     fetchGames();
   }, []);
 
-  // Toggle favorite status
+  // Toggle favorite status, uses individual game id from API
   const handleFavoriteToggle = async (id: string | number, isFavorite: boolean) => {
     try {
       const response = await fetch(
@@ -64,7 +67,7 @@ function AllGamesPage() {
       console.error("Error updating favorite status:", err);
     }
   };
-
+// After loading, a grid of the games is returned
   return (
     <Container className="mt-4">
       <h1 className="mb-4">All Games</h1>

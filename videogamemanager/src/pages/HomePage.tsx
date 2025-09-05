@@ -12,6 +12,8 @@ interface Game {
   imgUrl: string;
 }
 
+
+//Custom homepage featuring a carousel of GameCards featuring the first 5
 function HomePage() {
   const [featuredGames, setFeaturedGames] = useState<Game[]>([]);
   const [loading, setLoading] = useState(true);

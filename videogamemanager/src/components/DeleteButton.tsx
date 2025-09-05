@@ -4,6 +4,7 @@ interface DeleteButtonProps {
   onDelete: () => void;
 }
 
+// Delete button 
 export default function DeleteButton({ onDelete }: DeleteButtonProps) {
   return (
     <Button

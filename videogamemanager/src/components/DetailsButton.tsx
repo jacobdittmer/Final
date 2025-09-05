@@ -3,9 +3,10 @@ import { Button } from "react-bootstrap";
 import { Link } from "react-router-dom";
 
 interface DetailsButtonProps {
-  gameId: string | number; // ID of the game to link to
+  gameId: string | number;
 }
 
+// Details button linking to a SingleGamePage showing up
 const DetailsButton: React.FC<DetailsButtonProps> = ({ gameId }) => {
   return (
     <Link to={`/games/${gameId}`} style={{ textDecoration: "none" }}>

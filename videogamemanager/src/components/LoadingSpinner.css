@@ -2,11 +2,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 150px; /* adjust if you want bigger spacing */
+  min-height: 150px;
 }
 
 .spinner-icon {
-  width: 64px;  /* adjust size */
+  width: 64px;
   height: 64px;
   animation: spin 1.5s linear infinite;
 }

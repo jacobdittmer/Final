@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Container, Row, Col, Form, Button, Alert, Card } from "react-bootstrap";
-import LoadingSpinner from "../components/LoadingSpinner"; // adjust path if needed
+import LoadingSpinner from "../components/LoadingSpinner";
 
+
+//Contact function taking in a name, email, and message value
 function Contact() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false); // new loading state
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

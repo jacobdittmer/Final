@@ -1,5 +1,5 @@
 import { Container } from "react-bootstrap";
-import Navbar from "../components/Navbar";
+import AppNavbar from "../components/Navbar";
 import NewGameModal from "../components/NewGameModal";
 import { Outlet } from "react-router-dom";
 import { useState } from "react";
@@ -14,7 +14,7 @@ function Layout() {
     // Main app container - navbar will always be visible
     <div className="app-container">
       {/* Navbar component that appears on all pages */}
-      <Navbar onNewGame={() => setShowNewGameModal(true)} />
+      <AppNavbar onNewGame={() => setShowNewGameModal(true)} />
 
       {/* Main content area */}
       <main className="main-content">

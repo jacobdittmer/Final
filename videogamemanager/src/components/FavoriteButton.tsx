@@ -4,7 +4,7 @@ interface FavoriteButtonProps {
   isFavorite: boolean;
   onToggle: () => void;
 }
-
+// Favorite button component with isFavorite ternary operator
 function FavoriteButton({ isFavorite, onToggle }: FavoriteButtonProps) {
   return (
     <Button

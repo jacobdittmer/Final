@@ -11,15 +11,13 @@ interface Game {
   imgUrl: string;
 }
 
-// FavoritesPage component 
+// FavoritesPage component used to fetch games with the handleFavoriteToggle set to true
 function FavoritesPage() {
-  // State
   const [favoriteGames, setFavoriteGames] = useState<Game[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Function to fetch favorite games from the API
     const fetchFavoriteGames = async () => {
       try {
         // Make API call to get all games and filter for favorites
@@ -55,7 +53,7 @@ function FavoritesPage() {
     isFavorite: boolean
   ) => {
     try {
-      // Make API call to update favorite status
+      // Make API call to update favorite status for a particular gameId
       const response = await fetch(
         `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${gameId}`,
         {
@@ -80,7 +78,6 @@ function FavoritesPage() {
           prev.filter((game) => game.id !== gameId)
         );
       } else {
-        // If game is favorited, update the local state
         setFavoriteGames((prev) =>
           prev.map((game) =>
             game.id === gameId ? { ...game, isFavorite } : game
@@ -104,14 +101,11 @@ function FavoritesPage() {
         </Col>
       </Row>
 
-      {/* Favorites grid */}
+      {/* After loading, all favorites are rendered in a grid */}
       <Row>
         <Col>
           {/* Loading spinner */}
           {isLoading && <LoadingSpinner />}
-
-
-          {/* Show error message if there's an error */}
           {error && <Alert variant="danger">{error}</Alert>}
 
           {/* Show favorites if loaded successfully */}
@@ -120,7 +114,7 @@ function FavoritesPage() {
               {/* Game count */}
               <p className="text-muted mb-4">
                 {favoriteGames.length === 0
-                  ? "No favorite recipes yet"
+                  ? "No favorite games yet"
                   : `Showing ${favoriteGames.length} favorite game${
                       favoriteGames.length !== 1 ? "s" : ""
                     }`}

@@ -1,14 +1,7 @@
-
 import "bootstrap/dist/css/bootstrap.min.css";
-// Import our custom CSS
-
-
-// Import React Router for navigation
 import { RouterProvider } from "react-router-dom";
-// Import React and ReactDOM for rendering
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-// Import our router configuration
 import { router } from "./router";
 
 // Create the root element and render our app

@@ -4,7 +4,7 @@ import DeleteButton from "./DeleteButton";
 import FavoriteButton from "./FavoriteButton"
 import DetailsButton from "./DetailsButton"
 
-// Define the Game type
+// Game type
 export interface Game {
   id: number | string;
   title: string;
@@ -20,6 +20,8 @@ interface GameCardProps {
   onDelete?: (id: number | string) => void; // optional
 }
 
+
+// GameCard functional component taking in GameCardProps and returning a card featuring and image, title, description, and buttons
 const GameCard: React.FC<GameCardProps> = ({ game, onFavoriteToggle, onDelete }) => {
   return (
     <Card className="h-100 shadow-sm">

@@ -1,6 +1,8 @@
 import { Container, Row, Col } from "react-bootstrap";
 import "./Footer.css";
 
+
+// Footer function with an updating date and more links to the pages
 function Footer() {
   return (
     <footer className="app-footer">

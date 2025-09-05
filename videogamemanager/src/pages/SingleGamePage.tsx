@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Container, Alert, Card, Button } from "react-bootstrap";
-import LoadingSpinner from "../components/LoadingSpinner";
+import LoadingSpinner from "../components/LoadingSpinner"
+import DeleteButton from "../components/DeleteButton"; // import your component
 
 interface Game {
   id: string;
@@ -11,6 +12,8 @@ interface Game {
   imgUrl: string;
 }
 
+
+//SingleGamePage function that expands a single GameCard on it's own page
 function SingleGamePage() {
   const { id } = useParams<{ id: string }>();
   const [game, setGame] = useState<Game | null>(null);
@@ -18,6 +21,7 @@ function SingleGamePage() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+//Fetches game from API
   useEffect(() => {
     const fetchGame = async () => {
       try {
@@ -59,14 +63,12 @@ function SingleGamePage() {
     }
   };
 
-  const handleDelete = async () => {
-    if (!game) return;
+  // This function will be passed to DeleteButton
+  const handleDelete = async (gameId: string) => {
     try {
       await fetch(
-        `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${game.id}`,
-        {
-          method: "DELETE",
-        }
+        `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${gameId}`,
+        { method: "DELETE" }
       );
       navigate("/games");
     } catch (err) {
@@ -74,17 +76,29 @@ function SingleGamePage() {
     }
   };
 
-  if (loading) return <Container className="mt-4 text-center"><LoadingSpinner /></Container>;
-  if (error) return <Container className="mt-4"><Alert variant="danger">{error}</Alert></Container>;
-  if (!game) return (
-    <Container className="mt-4 text-center">
-      <Alert variant="warning">Game not found.</Alert>
-      <Link to="/games" style={{ textDecoration: "none" }}>
-        <Button variant="secondary">Back to All Games</Button>
-      </Link>
-    </Container>
-  );
+  if (loading)
+    return (
+      <Container className="mt-4 text-center">
+        <LoadingSpinner />
+      </Container>
+    );
+  if (error)
+    return (
+      <Container className="mt-4">
+        <Alert variant="danger">{error}</Alert>
+      </Container>
+    );
+  if (!game)
+    return (
+      <Container className="mt-4 text-center">
+        <Alert variant="warning">Game not found.</Alert>
+        <Link to="/games" style={{ textDecoration: "none" }}>
+          <Button variant="secondary">Back to All Games</Button>
+        </Link>
+      </Container>
+    );
 
+// Return a container with the imgUrl on top, and the title, description, favorite button, and delete button underneath
   return (
     <Container className="mt-4 d-flex justify-content-center">
       <Card className="shadow-sm" style={{ maxWidth: "400px", width: "100%" }}>
@@ -108,13 +122,14 @@ function SingleGamePage() {
               {game.isFavorite ? "★ Unfavorite" : "☆ Favorite"}
             </Button>
 
-            <Button variant="danger" onClick={handleDelete}>
-              Delete
-            </Button>
+            {/*DeleteButton component */}
+            <DeleteButton onDelete={() => handleDelete(game.id)} />
           </div>
 
           <Link to="/games" style={{ textDecoration: "none" }}>
-            <Button variant="secondary" className="w-100">Back to All Games</Button>
+            <Button variant="secondary" className="w-100">
+              Back to All Games
+            </Button>
           </Link>
         </Card.Body>
       </Card>

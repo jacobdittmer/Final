@@ -1,6 +1,7 @@
-import n64Icon from "./n64.png"
-import "./LoadingSpinner.css"; // CSS for animation
+import n64Icon from "../assets/n64.png"
+import "./LoadingSpinner.css"; 
 
+//Custom LoadingSpinner featuring the Nintendo 64 Logo
 function LoadingSpinner() {
   return (
     <div className="loading-spinner">
