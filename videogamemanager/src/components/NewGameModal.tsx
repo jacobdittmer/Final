@@ -10,17 +10,17 @@ interface NewGameModalProps {
   onHide: () => void; // Function to close the modal
 }
 
-// NewRecipeModal component for creating new recipes
+// NewGameModal component for creating new games
 function NewGameModal({ show, onHide }: NewGameModalProps) {
   // State to store the form data
-  // We use an object to store all the recipe fields
+  // We use an object to store all the game fields
   const [formData, setFormData] = useState({
     title: "",
     description: "",
     imgUrl: "",
   });
 
-  // State to track if we're currently saving the recipe (for loading state)
+  // State to track if we're currently saving the game (for loading state)
   const [isLoading, setIsLoading] = useState(false);
 
   // State to store any error messages
@@ -47,7 +47,7 @@ function NewGameModal({ show, onHide }: NewGameModalProps) {
     setIsLoading(true);
 
     try {
-      // Make API call to create new recipe
+      // Make API call to create new game
       const response = await fetch(
         "https://68a35f4ac5a31eb7bb201d1c.mockapi.io/games",
         {
@@ -98,9 +98,9 @@ function NewGameModal({ show, onHide }: NewGameModalProps) {
         {/* Show error message if there's an error */}
         {error && <Alert variant="danger">{error}</Alert>}
 
-        {/* Form for creating new recipe */}
+        {/* Form for creating new game */}
         <Form onSubmit={handleSubmit}>
-          {/* Recipe title field */}
+          {/* Game title field */}
           <Form.Group className="mb-3">
             <Form.Label>Game Title</Form.Label>
             <Form.Control
@@ -113,7 +113,7 @@ function NewGameModal({ show, onHide }: NewGameModalProps) {
             />
           </Form.Group>
 
-          {/* Recipe description field */}
+          {/* Game description field */}
           <Form.Group className="mb-3">
             <Form.Label>Description</Form.Label>
             <Form.Control
@@ -126,7 +126,7 @@ function NewGameModal({ show, onHide }: NewGameModalProps) {
             />
           </Form.Group>
 
-          {/* Recipe image URL field */}
+          {/* Game image URL field */}
           <Form.Group className="mb-3">
             <Form.Label>Image URL</Form.Label>
             <Form.Control

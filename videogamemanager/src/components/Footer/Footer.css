@@ -1,0 +1,24 @@
+.app-footer {
+  background-color: #1e1e2f; /* dark footer */
+  color: #ffffff;
+  padding: 1rem 0;
+  margin-top: 2rem;
+  border-top: 3px solid #ffc107; /* Nintendo yellow accent */
+}
+
+.app-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.footer-link {
+  color: #ffc107;
+  margin-left: 1rem;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}

@@ -1,29 +1,36 @@
-import { Card, Button } from "react-bootstrap";
-import { Link } from "react-router-dom";
+import React from "react";
+import { Card } from "react-bootstrap";
+import DeleteButton from "./DeleteButton";
+import FavoriteButton from "./FavoriteButton"
+import DetailsButton from "./DetailsButton"
 
-// Define props type
-interface Game {
-  id: number;
+// Define the Game type
+export interface Game {
+  id: number | string;
   title: string;
   description: string;
   isFavorite: boolean;
   imgUrl: string;
 }
 
+// Props for GameCard
 interface GameCardProps {
   game: Game;
-  onFavoriteToggle: (id: number, isFavorite: boolean) => void;
+  onFavoriteToggle: (id: number | string, isFavorite: boolean) => void;
+  onDelete?: (id: number | string) => void; // optional
 }
 
-export default function GameCard({ game, onFavoriteToggle }: GameCardProps) {
+const GameCard: React.FC<GameCardProps> = ({ game, onFavoriteToggle, onDelete }) => {
   return (
     <Card className="h-100 shadow-sm">
-      <Card.Img
-        variant="top"
-        src={game.imgUrl}
-        alt={game.title}
-        style={{ objectFit: "cover", height: "200px" }}
-      />
+      {game.imgUrl && (
+        <Card.Img
+          variant="top"
+          src={game.imgUrl}
+          alt={game.title}
+          style={{ objectFit: "cover", height: "200px" }}
+        />
+      )}
 
       <Card.Body>
         <Card.Title>{game.title}</Card.Title>
@@ -33,23 +40,20 @@ export default function GameCard({ game, onFavoriteToggle }: GameCardProps) {
             : game.description}
         </Card.Text>
 
-        {/* Favorite toggle */}
-        <Button
-          variant={game.isFavorite ? "warning" : "outline-warning"}
-          size="sm"
-          className="me-2"
-          onClick={() => onFavoriteToggle(game.id, !game.isFavorite)}
-        >
-          {game.isFavorite ? "★ Unfavorite" : "☆ Favorite"}
-        </Button>
+        {/* Favorite button */}
+      <FavoriteButton
+          isFavorite={game.isFavorite}
+          onToggle={() => onFavoriteToggle(game.id, !game.isFavorite)}
+          />
 
         {/* Details button */}
-        <Link to={`/games/${game.id}`} style={{ textDecoration: "none" }}>
-          <Button variant="primary" size="sm">
-            Details
-          </Button>
-        </Link>
+        <DetailsButton gameId={game.id} />
+
+        {/* Delete button, only render if onDelete exists */}
+          {onDelete && <DeleteButton onDelete={() => onDelete(game.id)} />}
       </Card.Body>
     </Card>
   );
-}
+};
+
+export default GameCard;

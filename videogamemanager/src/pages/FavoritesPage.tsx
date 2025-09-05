@@ -1,12 +1,8 @@
-// Import React Bootstrap components for styling
 import { Alert, Col, Row } from "react-bootstrap";
-// Import React hooks for managing component state
 import { useEffect, useState } from "react";
-
-// Import our custom components
 import GameCard from "../components/GameCard";
+import LoadingSpinner from "../components/LoadingSpinner"
 
-// Define the Recipe interface for TypeScript
 interface Game {
   id: number;
   title: string;
@@ -15,23 +11,18 @@ interface Game {
   imgUrl: string;
 }
 
-// FavoritesPage component - displays only favorite recipes
+// FavoritesPage component 
 function FavoritesPage() {
-  // State to store favorite recipes
+  // State
   const [favoriteGames, setFavoriteGames] = useState<Game[]>([]);
-
-  // State to track if we're loading the recipes
   const [isLoading, setIsLoading] = useState(true);
-
-  // State to store any error messages
   const [error, setError] = useState("");
 
-  // useEffect hook runs when the component mounts (first loads)
   useEffect(() => {
-    // Function to fetch favorite recipes from the API
+    // Function to fetch favorite games from the API
     const fetchFavoriteGames = async () => {
       try {
-        // Make API call to get all recipes and filter for favorites
+        // Make API call to get all games and filter for favorites
         const response = await fetch(
           "https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games"
         );
@@ -41,7 +32,7 @@ function FavoritesPage() {
         }
 
         const allGames = await response.json();
-        // Filter to only show favorite recipes
+        // Filter to only show favorite games
         const favorites = allGames.filter(
           (game: Game) => game.isFavorite
         );
@@ -54,13 +45,13 @@ function FavoritesPage() {
       }
     };
 
-    // Call the function to fetch favorite recipes
-    fetchFavoriteGames();
-  }, []); // Empty dependency array means this effect runs only once when component mounts
 
-  // Function to handle favorite toggle for recipes
+    fetchFavoriteGames();
+  }, []);
+
+  // Function to handle favorite toggle for games
   const handleFavoriteToggle = async (
-    gameId: number,
+    gameId: string | number,
     isFavorite: boolean
   ) => {
     try {
@@ -73,7 +64,7 @@ function FavoritesPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            ...favoriteGames.find((r) => r.id === gameId),
+            ...favoriteGames.find((g) => g.id === gameId),
             isFavorite,
           }),
         }
@@ -83,13 +74,13 @@ function FavoritesPage() {
         throw new Error("Failed to update favorite status");
       }
 
-      // If recipe is unfavorited, remove it from the favorites list
+      // If game is unfavorited, remove it from the favorites list
       if (!isFavorite) {
         setFavoriteGames((prev) =>
           prev.filter((game) => game.id !== gameId)
         );
       } else {
-        // If recipe is favorited, update the local state
+        // If game is favorited, update the local state
         setFavoriteGames((prev) =>
           prev.map((game) =>
             game.id === gameId ? { ...game, isFavorite } : game
@@ -102,15 +93,13 @@ function FavoritesPage() {
   };
 
   return (
-    // Main content for the favorites page
     <>
       {/* Page header */}
       <Row className="mb-4">
         <Col>
-          <h1 className="mb-3">❤️ My Favorite Games</h1>
+          <h1 className="mb-3">My Favorite Games</h1>
           <p className="text-muted">
-            Your collection of favorite games. Click the heart icon to remove
-            games from favorites.
+            All your favorites in one place.  Return to All Games to see the full list!
           </p>
         </Col>
       </Row>
@@ -118,7 +107,8 @@ function FavoritesPage() {
       {/* Favorites grid */}
       <Row>
         <Col>
-          {/* Show loading spinner while fetching recipes */}
+          {/* Loading spinner */}
+          {isLoading && <LoadingSpinner />}
 
 
           {/* Show error message if there's an error */}
@@ -127,7 +117,7 @@ function FavoritesPage() {
           {/* Show favorites if loaded successfully */}
           {!isLoading && !error && (
             <>
-              {/* Recipe count */}
+              {/* Game count */}
               <p className="text-muted mb-4">
                 {favoriteGames.length === 0
                   ? "No favorite recipes yet"
@@ -155,11 +145,10 @@ function FavoritesPage() {
                   </div>
                   <h3 className="text-muted">No Favorite Games Yet</h3>
                   <p className="text-muted mb-4">
-                    Start exploring recipes and click the heart icon to add them
-                    to your favorites!
+                    Add some games here!
                   </p>
                   <a href="/games" className="btn btn-primary">
-                    Browse All Recipes
+                    Browse All Games
                   </a>
                 </div>
               )}

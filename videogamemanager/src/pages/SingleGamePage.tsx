@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
-import { Container, Spinner, Alert, Card, Button } from "react-bootstrap";
+import { useParams, Link, useNavigate } from "react-router-dom";
+import { Container, Alert, Card, Button } from "react-bootstrap";
+import LoadingSpinner from "../components/LoadingSpinner";
 
-// Game type definition
 interface Game {
-  id: number;
+  id: string;
   title: string;
   description: string;
   isFavorite: boolean;
@@ -12,10 +12,11 @@ interface Game {
 }
 
 function SingleGamePage() {
-  const { id } = useParams<{ id: string }>(); // Get the game id from the URL
+  const { id } = useParams<{ id: string }>();
   const [game, setGame] = useState<Game | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchGame = async () => {
@@ -40,62 +41,81 @@ function SingleGamePage() {
     fetchGame();
   }, [id]);
 
-  if (loading) {
-    return (
-      <Container className="mt-4 text-center">
-        <Spinner animation="border" />
-      </Container>
-    );
-  }
+  const handleToggleFavorite = async () => {
+    if (!game) return;
+    try {
+      const updated = { ...game, isFavorite: !game.isFavorite };
+      await fetch(
+        `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${game.id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updated),
+        }
+      );
+      setGame(updated);
+    } catch (err) {
+      console.error("Error toggling favorite:", err);
+    }
+  };
 
-  if (error) {
-    return (
-      <Container className="mt-4">
-        <Alert variant="danger">{error}</Alert>
-      </Container>
-    );
-  }
+  const handleDelete = async () => {
+    if (!game) return;
+    try {
+      await fetch(
+        `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${game.id}`,
+        {
+          method: "DELETE",
+        }
+      );
+      navigate("/games");
+    } catch (err) {
+      console.error("Error deleting game:", err);
+    }
+  };
 
-  if (!game) {
-    return (
-
-      <Container className="mt-4">
-        <Alert variant="warning">Game not found.</Alert>
-          <Link to="/games" style={{ textDecoration: "none" }}>
-            <Button variant="secondary" className="me-2">
-                    Back to All Games
-            </Button>
-          </Link>
-      </Container>
-    );
-
-  }
+  if (loading) return <Container className="mt-4 text-center"><LoadingSpinner /></Container>;
+  if (error) return <Container className="mt-4"><Alert variant="danger">{error}</Alert></Container>;
+  if (!game) return (
+    <Container className="mt-4 text-center">
+      <Alert variant="warning">Game not found.</Alert>
+      <Link to="/games" style={{ textDecoration: "none" }}>
+        <Button variant="secondary">Back to All Games</Button>
+      </Link>
+    </Container>
+  );
 
   return (
-    <Container className="mt-4">
-      <Card>
+    <Container className="mt-4 d-flex justify-content-center">
+      <Card className="shadow-sm" style={{ maxWidth: "400px", width: "100%" }}>
         {game.imgUrl && (
           <Card.Img
             variant="top"
             src={game.imgUrl}
             alt={game.title}
-            style={{ maxHeight: "400px", objectFit: "cover" }}
+            style={{ width: "100%", height: "auto", objectFit: "cover" }}
           />
         )}
         <Card.Body>
           <Card.Title>{game.title}</Card.Title>
           <Card.Text>{game.description}</Card.Text>
 
-          <p>
-            <strong>Favorite:</strong>{" "}
-            {game.isFavorite ? "★ Unfavorite" : "☆ Favorite"}
-          </p>
-
-        <Link to="/games" style={{ textDecoration: "none" }}>
-            <Button variant="secondary" className="me-2">
-              Back to All Games
+          <div className="mb-3 d-flex justify-content-between">
+            <Button
+              variant={game.isFavorite ? "info" : "outline-info"}
+              onClick={handleToggleFavorite}
+            >
+              {game.isFavorite ? "★ Unfavorite" : "☆ Favorite"}
             </Button>
-        </Link>
+
+            <Button variant="danger" onClick={handleDelete}>
+              Delete
+            </Button>
+          </div>
+
+          <Link to="/games" style={{ textDecoration: "none" }}>
+            <Button variant="secondary" className="w-100">Back to All Games</Button>
+          </Link>
         </Card.Body>
       </Card>
     </Container>

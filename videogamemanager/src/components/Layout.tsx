@@ -1,18 +1,13 @@
-// Import React Bootstrap components for styling
 import { Container } from "react-bootstrap";
-// Import our custom components
 import Navbar from "../components/Navbar";
 import NewGameModal from "../components/NewGameModal";
-// Import React Router components for navigation
 import { Outlet } from "react-router-dom";
-// Import React hooks for managing component state
 import { useState } from "react";
+import Footer from "./Footer/Footer"
 
 // Layout component that wraps all pages
-// This component provides the common structure (navbar) for all pages
 function Layout() {
-  // State to control whether the new recipe modal is shown or hidden
-  // useState returns an array: [currentValue, functionToUpdateValue]
+  // State to control whether the new game modal is shown or hidden
   const [showNewGameModal, setShowNewGameModal] = useState(false);
 
   return (
@@ -21,15 +16,15 @@ function Layout() {
       {/* Navbar component that appears on all pages */}
       <Navbar onNewGame={() => setShowNewGameModal(true)} />
 
-      {/* Main content area - this is where pages render */}
+      {/* Main content area */}
       <main className="main-content">
         <Container>
           <Outlet />
         </Container>
       </main>
+      <Footer />
 
-      {/* Modal for creating new recipes */}
-      {/* This modal can be opened from the navbar */}
+      {/* Modal for creating new games */}
       <NewGameModal
         show={showNewGameModal}
         onHide={() => setShowNewGameModal(false)}

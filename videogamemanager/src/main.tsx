@@ -1,7 +1,7 @@
-// Import Bootstrap CSS for styling
+
 import "bootstrap/dist/css/bootstrap.min.css";
 // Import our custom CSS
-import "./index.css";
+
 
 // Import React Router for navigation
 import { RouterProvider } from "react-router-dom";

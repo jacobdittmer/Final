@@ -6,6 +6,7 @@ import ContactPage from "./pages/ContactPage"
 import { createBrowserRouter } from "react-router-dom"
 import SingleGamePage from "./pages/SingleGamePage"
 
+
 export const router = createBrowserRouter([
     {
         path: "/",

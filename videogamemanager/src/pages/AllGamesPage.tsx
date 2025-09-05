@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Container, Row, Col, Spinner, Alert } from "react-bootstrap";
-import GameCard from "../components/GameCard"; // Make sure this path is correct
+import { Container, Row, Col, Alert } from "react-bootstrap";
+import GameCard from "../components/GameCard";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 // Define the Game interface
 interface Game {
-  id: number;
+  id: number | string;
   title: string;
   description: string;
   isFavorite: boolean;
@@ -16,7 +17,6 @@ function AllGamesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch all games on mount
   useEffect(() => {
     const fetchGames = async () => {
       try {
@@ -31,7 +31,7 @@ function AllGamesPage() {
         const data = await response.json();
         setGames(data);
       } catch (err) {
-        setError(err instanceof Error ? err.message : "Something went wrong");
+        setError(err instanceof Error ? err.message : "Games Not Loaded - Refresh?");
       } finally {
         setLoading(false);
       }
@@ -41,24 +41,20 @@ function AllGamesPage() {
   }, []);
 
   // Toggle favorite status
-  const handleFavoriteToggle = async (id: number, isFavorite: boolean) => {
+  const handleFavoriteToggle = async (id: string | number, isFavorite: boolean) => {
     try {
       const response = await fetch(
         `https://68a35f4ac5a31eb7bb201d1c.mockapi.io/api/v1/games/${id}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ isFavorite }),
         }
       );
 
-      if (!response.ok) {
-        throw new Error("Failed to update favorite status");
-      }
+      if (!response.ok) throw new Error("Failed to update favorite status");
 
-      // Update local state without refetching everything
+      // Update local state
       setGames((prevGames) =>
         prevGames.map((game) =>
           game.id === id ? { ...game, isFavorite } : game
@@ -76,7 +72,7 @@ function AllGamesPage() {
       {/* Loading spinner */}
       {loading && (
         <div className="text-center">
-          <Spinner animation="border" />
+          <LoadingSpinner />
         </div>
       )}
 

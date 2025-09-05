@@ -1,90 +1,57 @@
-// Import React Bootstrap components for styling
-import {
-  Navbar as BootstrapNavbar,
-  Button,
-  Container,
-  Nav,
-} from "react-bootstrap";
-// Import React Router components for navigation
-import { Link, useLocation } from "react-router-dom";
+import { Navbar, Nav, Container, Button } from "react-bootstrap";
+import { Link } from "react-router-dom";
+import { useState } from "react";
+import NewGameModal from "./NewGameModal";
+import n64logo from "./n64.png";
 
-// Import icons from react-icons
-import { FaPlus } from "react-icons/fa";
-
-// Define the props interface for TypeScript
-// This tells TypeScript what props this component expects
-interface NavbarProps {
-  onNewGame: () => void; // Function that will be called when "New Recipe" is clicked
-}
-
-// Navbar component that appears on all pages
-function Navbar({ onNewGame }: NavbarProps) {
-  // useLocation hook gets the current URL path
-  // We use this to highlight the active navigation link
-  const location = useLocation();
+function AppNavbar() {
+  const [showModal, setShowModal] = useState(false);
 
   return (
-    // BootstrapNavbar provides the navigation bar styling and behavior
-    <BootstrapNavbar bg="dark" variant="dark" expand="lg" className="mb-3">
-      <Container>
-        {/* Brand/logo that links to home page */}
-        <BootstrapNavbar.Brand as={Link} to="/">
-          N64 Game Manager
-        </BootstrapNavbar.Brand>
+    <>
+      <Navbar style={{ backgroundColor: "#1e1e2f" }} variant="dark" expand="lg">
+        <Container>
+          {/* Logo and title */}
+          <Navbar.Brand as={Link} to="/">
+            <img
+              src={n64logo}
+              alt="N64 logo"
+              width="40"
+              height="40"
+              className="me-2"
+            />
+            N64 Game Manager
+          </Navbar.Brand>
 
-        {/* Hamburger menu button for mobile devices */}
-        <BootstrapNavbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav className="me-auto">
+              <Nav.Link as={Link} to="/">
+                Home
+              </Nav.Link>
+              <Nav.Link as={Link} to="/games">
+                All Games
+              </Nav.Link>
+              <Nav.Link as={Link} to="/favorites">
+                Favorites
+              </Nav.Link>
+              <Nav.Link as={Link} to="/contact">
+                Contact
+              </Nav.Link>
+            </Nav>
 
-        {/* Navigation links that collapse on mobile */}
-        <BootstrapNavbar.Collapse id="basic-navbar-nav">
-          {/* Left side navigation links */}
-          <Nav className="me-auto">
-            {/* Home link - active when we're on the home page */}
-            <Nav.Link as={Link} to="/" active={location.pathname === "/"}>
-              Home
-            </Nav.Link>
+            {/* Add Game button triggers modal */}
+            <Button variant="success" onClick={() => setShowModal(true)}>
+              + Add Game
+            </Button>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
 
-            {/* All Recipes link - active when we're on the recipes page */}
-            <Nav.Link
-              as={Link}
-              to="/games"
-              active={location.pathname === "/games"}
-            >
-              All Games
-            </Nav.Link>
-
-            {/* Favorites link - active when we're on the favorites page */}
-            <Nav.Link
-              as={Link}
-              to="/favorites"
-              active={location.pathname === "/favorites"}
-            >
-              ❤️ Favorites
-            </Nav.Link>
-
-            {/* Contact link - active when we're on the contact page */}
-            <Nav.Link
-              as={Link}
-              to="/contact"
-              active={location.pathname === "/contact"}
-            >
-              Contact
-            </Nav.Link>
-          </Nav>
-
-          {/* Right side - New Recipe button */}
-          <Button
-            variant="success"
-            onClick={onNewGame}
-            className="d-flex align-items-center gap-2"
-          >
-            <FaPlus /> {/* Plus icon */}
-            New Game
-          </Button>
-        </BootstrapNavbar.Collapse>
-      </Container>
-    </BootstrapNavbar>
+      {/* Modal itself */}
+      <NewGameModal show={showModal} onHide={() => setShowModal(false)} />
+    </>
   );
 }
 
-export default Navbar;
+export default AppNavbar;
